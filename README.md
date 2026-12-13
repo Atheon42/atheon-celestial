@@ -1,5 +1,7 @@
 # ATHEON Celestial
 
+[![Validate](https://github.com/Atheon42/atheon-celestial/actions/workflows/ci.yml/badge.svg)](https://github.com/Atheon42/atheon-celestial/actions/workflows/ci.yml)
+
 [简体中文](docs/README-zh.md) · [API Reference](docs/API.md) · [Accuracy & Scope](docs/ACCURACY.md) · [Roadmap](ROADMAP.md)
 
 Zero-dependency JavaScript ES module toolkit for offline J2000 sky coordinate transforms, bidirectional circular field projections, boundary-refined star-trail segmentation, sanitized SVG charts, and streaming PPM frame generation across Node.js (`>=22`) and modern browsers.
