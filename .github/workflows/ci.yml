@@ -1,0 +1,36 @@
+name: Validate
+on: [push, pull_request]
+permissions:
+  contents: read
+jobs:
+  toolkit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    strategy:
+      matrix:
+        node: [22, 24, 26]
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: ${{ matrix.node }}
+          package-manager-cache: false
+      - run: npm test
+      - run: npm run smoke
+      - run: npm run demo
+      - run: node examples/chart.js > chart.svg && grep -q '<polyline' chart.svg
+      - if: matrix.node == 24
+        run: |
+          google-chrome --headless --disable-gpu --dump-dom "file://$PWD/trail-lab.html" > lab-dom.html
+          grep -q '<polyline' lab-dom.html
+          npm run bench
+      - if: matrix.node == 24
+        uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: '3.12'
+      - if: matrix.node == 24
+        run: |
+          python3 -m pip install --only-binary=:all: pyerfa==2.0.1.5 numpy==2.3.5
+          npm run verify

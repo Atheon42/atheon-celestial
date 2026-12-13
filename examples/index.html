@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ATHEON Celestial · Trail lab</title>
+<style>
+*{box-sizing:border-box}
+:root{color-scheme:dark;--accent:#78e2cc;--dim:#a4b3c8;--line:#243244;font:16px system-ui,sans-serif;color:#edf5ff;background:#080f19}
+body{margin:auto;width:min(92%,1180px)}
+header,footer,.bar,label,.pair{display:flex;justify-content:space-between;align-items:center;gap:12px}
+header,footer{padding:22px 0;border-bottom:1px solid var(--line)}
+header{letter-spacing:.16em;font-weight:600;font-size:14px}
+small,output,footer,.bar{font:12px ui-monospace,monospace;color:var(--dim)}
+header small{letter-spacing:.05em;color:var(--accent)}
+main{display:grid;grid-template-columns:minmax(0,1fr) 320px;gap:6%;align-items:center;margin:30px 0}
+figure{margin:0;min-width:0}
+#map{width:min(100%,72vh);margin:auto;aspect-ratio:1;cursor:crosshair}
+svg{width:100%;display:block}
+.bar{max-width:510px;margin:14px auto;flex-wrap:wrap}
+h1{font-size:clamp(32px,4vw,50px);line-height:1.1;letter-spacing:-.045em;margin:6px 0 14px;font-weight:520}
+p{color:var(--dim);font-size:14px;line-height:1.6}
+form{margin-top:24px;padding-top:20px;border-top:1px solid var(--line)}
+label{font-size:14px}
+output{color:var(--accent);font-size:14px}
+input,select,button{accent-color:var(--accent);font:inherit;cursor:pointer}
+input[type=range]{width:100%;margin:12px 0 22px}
+button,select{border:1px solid #35465d;border-radius:8px;background:#111d2c;padding:10px 13px;font-size:14px;color:inherit}
+button:hover,select:hover{border-color:var(--accent)}
+button.primary{background:var(--accent);color:#07121a;font-weight:600;flex:1}
+.pair{margin:22px 0 14px}
+footer{border-top:1px solid var(--line);border-bottom:none;flex-wrap:wrap;line-height:1.5}
+#note{min-height:42px;font-size:13px}
+#source{letter-spacing:.08em;text-transform:uppercase;color:var(--accent)}
+@media(max-width:380px){.pair{gap:6px}button{font-size:13px;padding:10px 8px}}
+@media(max-width:780px){main{grid-template-columns:1fr;gap:18px;margin:18px 0}header{font-size:12px}header small,.bar{font-size:11px}#map{width:min(100%,54vh)}h1{font-size:34px}aside{margin:auto;width:min(100%,500px)}}
+</style>
+<header>ATHEON CELESTIAL <small>TRAIL LAB &nbsp; 0.1.0-rc.1</small></header>
+<main>
+<figure>
+<div id="map" role="img" aria-label="Projected star trails. Use the arrow keys to inspect a direction." tabindex="0"></div>
+<figcaption class="bar"><span id="source">Synthetic sky</span><span id="readout">Point at the sky to inspect</span></figcaption>
+</figure>
+<aside>
+<h1>Star trails</h1>
+<p>Follow the sky around the celestial pole. Change latitude to see which arcs dip below the horizon.</p>
+<form>
+<label for="lat">Latitude <output id="latitude"></output></label>
+<input id="lat" type="range" min="-90" max="90" value="48">
+<label for="hours">Exposure <output id="duration"></output></label>
+<input id="hours" type="range" min="0" max="12" step="0.25" value="3">
+<label>Projection<select id="lens"><option value="stereo">Stereographic</option><option value="gnomonic">Gnomonic</option></select></label>
+<div class="pair"><button type="button" id="load">Load JSON</button><button type="button" class="primary" id="save">Export SVG ↓</button><button type="reset">Reset</button></div>
+
+<p id="note" role="status">Load J2000 data such as [{"ra":12,"dec":74}]. Files stay in this browser.</p>
+</form>
+<input hidden type="file" id="file" accept=".json">
+</aside>
+</main>
+<footer><span>End · 2025-01-01 00:00 UTC &nbsp; / &nbsp; Longitude 0°</span><span>110° field &nbsp; · &nbsp; Geometric horizon</span></footer>
+<script type="module" src="./lab.js"></script>
+</html>

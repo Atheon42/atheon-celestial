@@ -1,0 +1,18 @@
+{
+  "name": "atheon-celestial",
+  "version": "0.1.0-rc.1",
+  "description": "Offline J2000 sky projection and exposure paths for JavaScript",
+  "private": true,
+  "license": "UNLICENSED",
+  "type": "module",
+  "exports": "./src/index.js",
+  "files": ["src", "docs", "THIRD_PARTY_NOTICES.md", "CHANGELOG.md"],
+  "engines": {"node": ">=22"},
+  "scripts": {
+    "test": "node --test test/*.test.js",
+    "demo": "node scripts/demo.js",
+    "bench": "node scripts/bench.js",
+    "verify": "python3 scripts/reference.py",
+    "smoke": "node scripts/smoke.js"
+  }
+}

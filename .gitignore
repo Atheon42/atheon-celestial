@@ -1,0 +1,9 @@
+node_modules/
+*.tgz
+trail-lab.html
+*.mp4
+*.webm
+.env*
+.DS_Store
+.venv/
+__pycache__/
