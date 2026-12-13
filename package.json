@@ -3,7 +3,7 @@
   "version": "0.1.0-rc.1",
   "description": "Offline J2000 sky projection and exposure paths for JavaScript",
   "private": true,
-  "license": "UNLICENSED",
+  "license": "Apache-2.0",
   "type": "module",
   "exports": "./src/index.js",
   "files": ["src", "docs", "THIRD_PARTY_NOTICES.md", "CHANGELOG.md"],

@@ -4,7 +4,7 @@
 
 Zero-dependency JavaScript ES module toolkit for offline J2000 sky coordinate transforms, bidirectional circular field projections, boundary-refined star-trail segmentation, sanitized SVG charts, and streaming PPM frame generation across Node.js (`>=22`) and modern browsers.
 
-> **Pre-release status (`0.1.0-rc.1`)**: This repository is currently a local release candidate (`"private": true`, `"license": "UNLICENSED"`). An MIT License is proposed and awaiting formal maintainer approval before public release. See [LICENSE](LICENSE).
+> **Pre-release status (`0.1.0-rc.1`)**: Licensed under [Apache-2.0](LICENSE). The package remains `"private": true` locally pending public repository creation and optional npm release approval.
 
 ---
 
@@ -31,7 +31,7 @@ Astronomical visualization tools often force a trade-off between heavyweight pla
 
 | Library | License | Primary Focus | Key Difference vs. ATHEON Celestial |
 |---|---|---|---|
-| **ATHEON Celestial** | `UNLICENSED` (MIT proposed) | J2000 ⇄ horizontal, circular lenses, 1 ms bisected star trails, sanitized SVG | Zero deps, bidirectional `project`/`unproject`, horizon/rim bisected exposure paths, safe SVG & streaming PPM |
+| **ATHEON Celestial** | `Apache-2.0` | J2000 ⇄ horizontal, circular lenses, 1 ms bisected star trails, sanitized SVG | Zero deps, bidirectional `project`/`unproject`, horizon/rim bisected exposure paths, safe SVG & streaming PPM |
 | [`cosinekitty/astronomy`](https://github.com/cosinekitty/astronomy) | MIT | High-precision Solar System ephemerides (VSOP87/JPL) | Broad ephemeris solver; does not provide camera lens `project`/`unproject`, trail bisection, or SVG rendering |
 | [`ofrohn/d3-celestial`](https://github.com/ofrohn/d3-celestial) | BSD-3-Clause | D3-based all-sky map rendering with bundled GeoJSON data | Couples rendering to D3 v3 and bundled datasets; not a lightweight ESM lens + exposure-path kernel |
 | [`slowe/VirtualSky`](https://github.com/slowe/VirtualSky) | Educational / non-commercial terms | Embeddable browser planetarium widget | Monolithic canvas widget with non-commercial license restrictions; not a general-purpose MIT library |

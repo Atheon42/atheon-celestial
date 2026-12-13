@@ -3,7 +3,7 @@
 This roadmap outlines the planned evolution of ATHEON Celestial across three two-month phases following public launch approval.
 
 ## Months 1–2: Public v0.1 Release & Developer Foundations
-- **Milestone**: Formal license approval (proposed MIT), public GitHub repository creation, and optional npm package publish (`0.1.0`).
+- **Milestone**: Public GitHub repository creation under Apache-2.0 and optional npm package publish (`0.1.0`).
 - **Deliverables**:
   - Publish bundled TypeScript type definitions (`.d.ts`) validated with `tsc --noEmit` in CI while keeping zero runtime dependencies.
   - Enable GitHub Actions matrix validation (`Node 22 / 24 / 26`, headless Chrome DOM check, PyERFA cross-check).

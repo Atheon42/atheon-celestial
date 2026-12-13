@@ -4,7 +4,7 @@
 
 零运行时依赖的 JavaScript ESM 天文计算与星轨可视化工具集，支持在 Node.js（`>=22`）与现代浏览器中完全离线运行，提供 J2000 ⇄ 地平坐标双向转换、圆形视场投影、地平线与镜头边界精确分段星轨、安全过滤 SVG 导出以及流式 PPM 帧生成。
 
-> **预发布状态（`0.1.0-rc.1`）**：当前为本地可验收候选版（`package.json` 保持 `"private": true` 与 `"license": "UNLICENSED"`）。项目建议采用 MIT 许可证，正式授权与公开发布须经维护者明确批准后生效。详见 [LICENSE](../LICENSE)。
+> **预发布状态（`0.1.0-rc.1`）**：本项目已采用 [Apache-2.0](../LICENSE) 许可证；当前仍为本地可验收候选版（`package.json` 保持 `"private": true`），公开发布与可选发包待维护者确认。
 
 ---
 
@@ -31,7 +31,7 @@
 
 | 项目 | 许可证 | 定位 | 与 ATHEON Celestial 的区别 |
 |---|---|---|---|
-| **ATHEON Celestial** | `UNLICENSED`（拟定 MIT） | J2000 ⇄ 地平坐标、圆形镜头、1 ms 边界二分星轨、安全 SVG | 零依赖 ESM、双向 `project`/`unproject`、跨边无缝星轨、流式 PPM 与离线交互演示 |
+| **ATHEON Celestial** | `Apache-2.0` | J2000 ⇄ 地平坐标、圆形镜头、1 ms 边界二分星轨、安全 SVG | 零依赖 ESM、双向 `project`/`unproject`、跨边无缝星轨、流式 PPM 与离线交互演示 |
 | `cosinekitty/astronomy` | MIT | 高精度太阳系星历（VSOP87/JPL） | 侧重行星星历与天象时刻计算；不提供镜头双向投影、星轨二分分段或 SVG 输出 |
 | `ofrohn/d3-celestial` | BSD-3-Clause | 基于 D3 的全天星图与捆绑 GeoJSON 数据 | 强依赖 D3 v3 与内置数据包，非独立纯 ESM 投影与曝光内核 |
 | `slowe/VirtualSky` | 仅限教育与非商业用途 | 可嵌入网页的星象馆组件 | 单体 Canvas 组件且带非商业许可限制 |

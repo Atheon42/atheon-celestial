@@ -14,4 +14,4 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 - `renderSvg(stars, options)` implementing sanitized SVG star-trail rendering with strict numeric bounds and fixed palettes.
 - Offline interactive browser demo (`examples/index.html`, `examples/lab.js`, `npm run demo` -> `trail-lab.html`), CLI SVG chart (`examples/chart.js`), streaming binary RGB PPM generator (`examples/frames.js`), and deterministic synthetic sky field (`examples/field.js`).
 - Unit/boundary test suite (`test/*.test.js`), clean-consumer `npm pack` smoke test (`scripts/smoke.js`), throughput/RSS benchmark (`scripts/bench.js`), PyERFA 2.0.1.5 numerical cross-check (`scripts/reference.py`), and GitHub Actions CI workflow (`.github/workflows/ci.yml`).
-- Full English and Chinese documentation, governance templates, and accuracy/limitation specifications.
+- Full English and Chinese documentation, Apache-2.0 license, governance templates, and accuracy/limitation specifications.
