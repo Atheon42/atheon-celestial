@@ -2,7 +2,7 @@
 
 ## Runtime & Distributed Package
 
-**ATHEON Celestial (`0.1.0-rc.1`) has zero third-party runtime dependencies.**
+**ATHEON Celestial (`0.1.0`) has zero third-party runtime dependencies.**
 
 The distributed package (`src/`, `docs/`, `README.md`, `CHANGELOG.md`, `THIRD_PARTY_NOTICES.md`) does **not** bundle or redistribute any external star catalogues, constellation artwork, deep-sky images, fonts, audio files, or third-party JavaScript libraries.
 

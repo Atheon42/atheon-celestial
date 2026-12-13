@@ -51,7 +51,7 @@ And **703 in-field lens projections** (`az = 20°`, `alt = 40°`, `fov = 120°`)
 
 ## Known Limitations & Unmodeled Physics
 
-The following effects are **intentionally omitted** in `0.1.0-rc.1` to keep the core small, zero-dependency, and offline:
+The following effects are **intentionally omitted** in `0.1.0` to keep the core small, zero-dependency, and offline:
 
 1. **Simplified Time Scales (`UTC ≈ UT1 ≈ TT`)**:
    - Does not ingest IERS `DUT1` (`|UT1 − UTC| < 0.9 s`, up to `~13.5"` in hour angle) or `ΔT` (`TT − UTC ≈ 69 s` near 2025, `~0.03"` in precession over 1 century).

@@ -1,8 +1,11 @@
 # Security Policy
 
-## Pre-Release Reporting Instructions
+## Reporting a Vulnerability
 
-ATHEON Celestial is currently a pre-release local candidate (`0.1.0-rc.1`). Before public release on GitHub, maintainers should enable GitHub Private Vulnerability Reporting (`[ENABLE_GITHUB_PRIVATE_VULNERABILITY_REPORTING_ON_PUBLISH]`) and replace this notice with the official security contact address.
+Please report suspected vulnerabilities privately via GitHub Private Vulnerability Reporting:
+https://github.com/Atheon42/atheon-celestial/security/advisories/new
+
+You may also contact the maintainers privately at `atheonyx@icloud.com`.
 
 Please **do not** disclose suspected vulnerabilities in public issues or pull requests.
 
@@ -17,4 +20,4 @@ Please **do not** disclose suspected vulnerabilities in public issues or pull re
 
 | Version | Status |
 |---|---|
-| `0.1.0-rc.1` | Pre-release local candidate |
+| `0.1.x` | Supported |

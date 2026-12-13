@@ -4,7 +4,7 @@
 
 零运行时依赖的 JavaScript ESM 天文计算与星轨可视化工具集，支持在 Node.js（`>=22`）与现代浏览器中完全离线运行，提供 J2000 ⇄ 地平坐标双向转换、圆形视场投影、地平线与镜头边界精确分段星轨、安全过滤 SVG 导出以及流式 PPM 帧生成。
 
-> **预发布状态（`0.1.0-rc.1`）**：本项目已采用 [Apache-2.0](../LICENSE) 许可证；当前仍为本地可验收候选版（`package.json` 保持 `"private": true`），公开发布与可选发包待维护者确认。
+> **正式版 `v0.1.0`**：本项目已采用 [Apache-2.0](../LICENSE) 许可证并开源托管于 https://github.com/Atheon42/atheon-celestial（`package.json` 暂保持 `"private": true`，npm 发包另行安排）。
 
 ---
 
