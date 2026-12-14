@@ -1,12 +1,13 @@
 # ATHEON Celestial
 
 [![Validate](https://github.com/Atheon42/atheon-celestial/actions/workflows/ci.yml/badge.svg)](https://github.com/Atheon42/atheon-celestial/actions/workflows/ci.yml)
+[![npm](https://img.shields.io/npm/v/atheon-celestial)](https://www.npmjs.com/package/atheon-celestial)
 
 [English](../README.md) · [API 文档](API.md) · [精度与适用边界](ACCURACY.md) · [路线图](../ROADMAP.md)
 
 零运行时依赖的 JavaScript ESM 天文计算与星轨可视化工具集（内置完整 TypeScript `.d.ts` 类型声明），支持在 Node.js（`>=22`）与现代浏览器中完全离线运行，提供 J2000 ⇄ 地平坐标双向转换、4 种圆形视场投影、可选标准大气折射、地平线与镜头边界精确分段星轨、安全过滤 SVG 导出以及流式 PPM 帧生成。
 
-> **正式版 `v0.2.0`**：本项目采用 [Apache-2.0](../LICENSE) 许可证并开源托管于 https://github.com/Atheon42/atheon-celestial。
+> **正式版 `v0.2.1`**：采用 [Apache-2.0](../LICENSE) 许可证 · [GitHub](https://github.com/Atheon42/atheon-celestial) · [npm](https://www.npmjs.com/package/atheon-celestial)。
 
 ---
 

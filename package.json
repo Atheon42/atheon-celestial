@@ -1,6 +1,6 @@
 {
   "name": "atheon-celestial",
-  "version": "0.2.0",
+  "version": "0.2.1",
   "description": "Offline J2000 sky projection, refraction, and star-trail exposure toolkit for JavaScript",
   "license": "Apache-2.0",
   "homepage": "https://github.com/Atheon42/atheon-celestial",

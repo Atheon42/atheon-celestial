@@ -22,4 +22,4 @@ import { frame, camera, exposure, renderSvg } from 'atheon-celestial';
 ## Environment
 - Node.js / Browser version:
 - OS:
-- Package version (`0.2.0`):
+- Package version (`0.2.1`):
