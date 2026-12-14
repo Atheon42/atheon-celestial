@@ -23,6 +23,13 @@ jobs:
       - run: node examples/chart.js > chart.svg && grep -q '<polyline' chart.svg
       - if: matrix.node == 24
         run: |
+          TS_DIR=$(mktemp -d)
+          npm install --prefix "$TS_DIR" --no-save --no-audit --no-fund typescript@5.8.3
+          "$TS_DIR/node_modules/.bin/tsc" --noEmit --strict --target es2022 --module nodenext --moduleResolution nodenext test/types.check.ts
+          TSC_BIN="$TS_DIR/node_modules/.bin/tsc" npm run smoke
+          rm -rf "$TS_DIR"
+      - if: matrix.node == 24
+        run: |
           google-chrome --headless --disable-gpu --dump-dom "file://$PWD/trail-lab.html" > lab-dom.html
           grep -q '<polyline' lab-dom.html
           npm run bench

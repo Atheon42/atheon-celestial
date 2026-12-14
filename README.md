@@ -4,9 +4,9 @@
 
 [简体中文](docs/README-zh.md) · [API Reference](docs/API.md) · [Accuracy & Scope](docs/ACCURACY.md) · [Roadmap](ROADMAP.md)
 
-Zero-dependency JavaScript ES module toolkit for offline J2000 sky coordinate transforms, bidirectional circular field projections, boundary-refined star-trail segmentation, sanitized SVG charts, and streaming PPM frame generation across Node.js (`>=22`) and modern browsers.
+Zero-dependency JavaScript ES module toolkit (with bundled TypeScript definitions) for offline J2000 sky coordinate transforms, bidirectional circular field projections, optional atmospheric refraction, boundary-refined star-trail segmentation, sanitized SVG charts, and streaming PPM frame generation across Node.js (`>=22`) and modern browsers.
 
-> **Release `v0.1.0`**: Licensed under [Apache-2.0](LICENSE) and hosted at https://github.com/Atheon42/atheon-celestial (`"private": true` in `package.json`; npm registry publication is planned separately).
+> **Release `v0.2.0`**: Licensed under [Apache-2.0](LICENSE) and hosted at https://github.com/Atheon42/atheon-celestial.
 
 ---
 
@@ -18,13 +18,15 @@ Astronomical visualization tools often force a trade-off between heavyweight pla
    - Computes IAU 1982 GMST (`gmst`) and IAU 1976 equatorial precession (`frame`) with split fractional-day rotation arithmetic to preserve sub-millisecond precision across `1900–2100` UTC.
    - Bidirectional `toHorizontal` and `toEquatorial` methods stay invertible even at geographic poles (`±90°`) and the antimeridian (`±180°`).
 2. **Bidirectional Circular Camera Projections**
-   - Supports `stereo` (stereographic, up to `180°` FOV) and `gnomonic` (rectilinear tangent-plane, up to `170°` FOV) lenses inside a normalized unit circle (`[-1, 1]`, screen `y` downward).
+   - Supports `stereo` (stereographic, up to `180°` FOV), `gnomonic` (rectilinear tangent-plane, up to `170°` FOV), `equidistant` (`r ∝ θ`, up to `180°` FOV), and `orthographic` (`r ∝ sin θ`, up to `180°` FOV) lenses inside a normalized unit circle (`[-1, 1]`, screen `y` downward).
    - Both `project` and `unproject` are exact inverses within the field boundary, enabling interactive sky-picker readouts in browsers without external dependencies.
-3. **Horizon-Safe & Lens-Safe Star Trails**
+3. **Opt-In Atmospheric Refraction (`refract`)**
+   - `refract(alt, { pressure, temperature })` computes Meeus / Saemundsson optical atmospheric lift while keeping geometric `exposure` horizons undistorted by default.
+4. **Horizon-Safe & Lens-Safe Star Trails**
    - Naive discrete sampling across long exposures produces long straight chords when a star crosses the horizon or field rim.
    - `exposure` precomputes sky frames once per catalogue and applies 1 ms binary-search refinement from the visible side at every visibility transition, guaranteeing every returned vertex lies inside the valid horizon (`alt >= minAlt`) and lens circle.
-4. **Defensive & Offline by Design**
-   - Zero runtime dependencies, zero network calls, zero bundled proprietary star catalogues, and strict numeric domain checks (`RangeError` / `TypeError`).
+5. **Defensive, Typed & Offline by Design**
+   - Zero runtime dependencies, bundled TypeScript declarations (`src/index.d.ts`), zero network calls, zero bundled proprietary star catalogues, and strict numeric domain checks (`RangeError` / `TypeError`).
    - `renderSvg` uses fixed geometry and palettes only—untrusted catalogue metadata (such as star names or notes) is never interpolated into SVG markup.
 
 ---
@@ -43,10 +45,14 @@ Astronomical visualization tools often force a trade-off between heavyweight pla
 
 ## Quickstart
 
-### Installation (Local Candidate / ESM)
+### Installation (ESM & TypeScript)
+
+```bash
+npm install atheon-celestial
+```
 
 ```js
-import { gmst, frame, camera, exposure, renderSvg } from 'atheon-celestial';
+import { gmst, frame, camera, refract, exposure, renderSvg } from 'atheon-celestial';
 
 const end = Date.UTC(2025, 0, 1, 0, 0, 0);
 const start = end - 3 * 3600_000; // 3-hour exposure
@@ -59,9 +65,10 @@ const stars = [
   { ra: 279.23, dec: 38.78, mag: 0.03 }
 ];
 
-// 1. Transform J2000 coordinates at an instant
+// 1. Transform J2000 coordinates at an instant (with optional refraction)
 const sky = frame({ ms: end, lat: 48, lon: 0 });
 const horizontal = sky.toHorizontal(stars[1]); // { az, alt }
+const apparentAlt = refract(horizontal.alt);   // optional standard refraction
 const screen = view.project(horizontal);     // { x, y } or null outside FOV
 
 // 2. Compute horizon- and lens-clipped star-trail polylines

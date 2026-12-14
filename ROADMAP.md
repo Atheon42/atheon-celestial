@@ -1,20 +1,21 @@
 # 6-Month Development Roadmap
 
-This roadmap outlines the planned evolution of ATHEON Celestial across three two-month phases following public launch approval.
+This roadmap tracks the evolution of ATHEON Celestial across three two-month phases.
 
-## Months 1–2: Public v0.1 Release & Developer Foundations
-- **Milestone**: Public GitHub repository creation under Apache-2.0 and optional npm package publish (`0.1.0`).
-- **Deliverables**:
-  - Publish bundled TypeScript type definitions (`.d.ts`) validated with `tsc --noEmit` in CI while keeping zero runtime dependencies.
-  - Enable GitHub Actions matrix validation (`Node 22 / 24 / 26`, headless Chrome DOM check, PyERFA cross-check).
-  - Gather real-world developer bug reports, documentation feedback, and downstream integration patterns.
+## Months 1–2: Public Launch & Developer Foundations (`v0.1.0` → `v0.2.0`)
+- **Status**: Public GitHub repository live under Apache-2.0 (`v0.1.0` & `v0.2.0`).
+- **Completed**:
+  - Zero-dependency ESM core (`gmst`, `frame`, `camera`, `exposure`, `renderSvg`).
+  - Bundled TypeScript type definitions (`src/index.d.ts`) validated with `tsc --noEmit --strict` in CI.
+  - GitHub Actions matrix validation (`Node 22 / 24 / 26`, headless Chrome DOM check, PyERFA cross-check).
+  - Public npm package readiness (`atheon-celestial`).
 
-## Months 3–4: Physical & Projection Extensions (`v0.2.0`)
-- **Milestone**: Expand astronomical fidelity and camera projection options while preserving v0.1 geometric defaults.
-- **Deliverables**:
-  - **Optional Atmospheric Refraction (`refraction` hook)**: Opt-in Saemundsson standard-atmosphere altitude adjustment (explicitly off by default so straight geometric horizon lines remain exact).
-  - **Optional Long-Term Precession Module**: Separate ESM subpath export implementing Vondrák–Capitaine–Wallace (2011/2012) long-term precession (`±200,000` years) cross-checked against published IAU/paper reference vectors, keeping the v0.1 core tiny.
-  - **Additional Circular Projections**: Equidistant (`r ∝ θ`) and orthographic circular camera modes sharing the same `{ project, unproject }` contract and PyERFA/analytical round-trip tests.
+## Months 3–4: Physical & Projection Extensions (`v0.2.0` → `v0.2.x`)
+- **Completed in `v0.2.0`**:
+  - **Opt-In Atmospheric Refraction (`refract`)**: Meeus / Saemundsson standard optical altitude adjustment (explicitly opt-in so straight geometric horizon lines remain exact).
+  - **Additional Circular Projections**: Equidistant (`r ∝ θ`) and orthographic (`r ∝ sin θ`) circular camera modes sharing the same `{ project, unproject }` contract and PyERFA round-trip tests.
+- **Next**:
+  - **Optional Long-Term Precession Module**: Separate ESM subpath export implementing Vondrák–Capitaine–Wallace (2011/2012) long-term precession (`±200,000` years) cross-checked against published IAU/paper reference vectors, keeping the core tiny.
 
 ## Months 5–6: Pipeline Adapters & Audited Catalogue Recipes (`v0.3.0`)
 - **Milestone**: Smooth integration with external renderers and clean public-domain datasets without bundling restricted data.

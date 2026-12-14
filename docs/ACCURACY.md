@@ -19,9 +19,15 @@ ATHEON Celestial is engineered for **visualization, sky-trail planning, and educ
 3. **Camera Projections (`camera`)**
    - **Stereographic (`'stereo'`)**: $r = \frac{\sin\theta}{(1 + \cos\theta)\tan(\text{fov}/4)} = \frac{\tan(\theta/2)}{\tan(\text{fov}/4)}$, conformal across the hemisphere (`fov <= 180°`).
    - **Gnomonic (`'gnomonic'`)**: $r = \frac{\tan\theta}{\tan(\text{fov}/2)}$, rectilinear (`fov <= 170°`).
-   - Both lenses share screen axes `+x` right (east when facing north along horizon), `+y` downward, normalized to `r <= 1`.
+   - **Equidistant (`'equidistant'`)**: $r = \frac{\theta}{\text{fov}/2}$, linear angular radius (`fov <= 180°`).
+   - **Orthographic (`'orthographic'`)**: $r = \frac{\sin\theta}{\sin(\text{fov}/2)}$, parallel orthographic hemisphere (`fov <= 180°`).
+   - All four lenses share screen axes `+x` right (east when facing north along horizon), `+y` downward, normalized to `r <= 1`.
 
-4. **Star-Trail Boundary Refinement (`exposure`)**
+4. **Opt-In Atmospheric Refraction (`refract`)**
+   - Applies the Meeus Ch. 16 / Saemundsson optical formula scaled by `(pressure / 1010) * (283 / (273 + temperature))` for `alt >= -1°` (`0` lift at zenith `90°`, passthrough below `-1°`).
+   - Deliberately opt-in: `exposure()` and `renderSvg()` continue using geometric altitudes so straight lines across the horizon remain undistorted unless the caller applies `refract()` explicitly.
+
+5. **Star-Trail Boundary Refinement (`exposure`)**
    - Samples the exposure at `step` intervals (`1 s` to `15 min`, capped at `10,000` intervals and `24 h` duration).
    - Every transition between visible and non-visible (below `minAlt` or outside the camera circle) is refined by bisection from the visible side until the bracket width is `<= 1` ms (`~0.015"` of diurnal motion at the celestial equator).
 
@@ -44,6 +50,9 @@ And **703 in-field lens projections** (`az = 20°`, `alt = 40°`, `fov = 120°`)
 | `modern_mean_arcsec` | `erfa.pmat06` + `erfa.gmst06` (modern IAU 2006 mean model, same simplified time scale) | 2,430 | `0.1432"` | `0.0733"` | Reported (model diff) |
 | `gnomonic_radius_units` | `erfa.tpxes` normalized by `tan(60°)` | 703 | `2.468 × 10⁻¹¹` | `2.399 × 10⁻¹²` | `< 10⁻⁹` |
 | `stereo_radius_units` | `tan(sep/2) / tan(30°)` via `erfa.seps` & `erfa.pas` | 703 | `1.393 × 10⁻¹¹` | `2.255 × 10⁻¹²` | `< 10⁻⁹` |
+| `equidistant_radius_units` | `(sep / rad(60°))` via `erfa.seps` & `erfa.pas` | 703 | `1.334 × 10⁻¹¹` | `2.261 × 10⁻¹²` | `< 10⁻⁹` |
+| `orthographic_radius_units` | `(sin(sep) / sin(60°))` via `erfa.seps` & `erfa.pas` | 703 | `1.424 × 10⁻¹¹` | `2.313 × 10⁻¹²` | `< 10⁻⁹` |
+| `refract_15_90_arcsec` | `erfa.refco(1010, 10, 0.5, 0.55)` (`15°–89°`) | 7 | `8.338"` | `4.678"` | `< 10"` |
 
 > **Important distinction**: The `2.55 × 10⁻⁶"` figure measures **floating-point consistency against the IAU 1976 / GMST 1982 equations**, not real-sky astrometric accuracy. Real-sky apparent positions differ by the unmodeled physical effects listed below.
 
@@ -51,7 +60,7 @@ And **703 in-field lens projections** (`az = 20°`, `alt = 40°`, `fov = 120°`)
 
 ## Known Limitations & Unmodeled Physics
 
-The following effects are **intentionally omitted** in `0.1.0` to keep the core small, zero-dependency, and offline:
+The following effects remain **intentionally omitted** in `0.2.0` to keep the core small, zero-dependency, and offline:
 
 1. **Simplified Time Scales (`UTC ≈ UT1 ≈ TT`)**:
    - Does not ingest IERS `DUT1` (`|UT1 − UTC| < 0.9 s`, up to `~13.5"` in hour angle) or `ΔT` (`TT − UTC ≈ 69 s` near 2025, `~0.03"` in precession over 1 century).
@@ -59,8 +68,8 @@ The following effects are **intentionally omitted** in `0.1.0` to keep the core 
    - Uses mean equator/equinox of date (`IAU 1976`) without IAU 1980/2000 nutation (`~18"` periodic) or ICRS frame bias (`~0.02"`).
 3. **Annual & Diurnal Aberration**:
    - Not applied (annual aberration up to `~20.5"`).
-4. **Atmospheric Refraction**:
-   - Geometric altitude only (`minAlt = 0` is the geometric horizon, not the refracted horizon where standard refraction lifts objects by `~34'`). Straight geometric lines across the horizon remain undistorted; optional refraction is tracked on the [ROADMAP](../ROADMAP.md).
+4. **Atmospheric Refraction in `exposure()` / `renderSvg()`**:
+   - `exposure()` and `renderSvg()` use geometric altitude (`minAlt = 0` is the geometric horizon) so straight geometric lines across the horizon remain undistorted. Callers who want apparent atmospheric lift can apply `refract(alt, options)` directly.
 5. **Stellar Proper Motion, Parallax & Solar System Bodies**:
    - Assumes static J2000 catalogue coordinates provided by the caller; no built-in planetary/lunar ephemerides or star catalogue.
 6. **Time Window (`1900–2100`)**:

@@ -5,6 +5,7 @@ const wrap = angle => ((angle % 360) + 360) % 360;
 const dot = (a,b) => a[0]*b[0] + a[1]*b[1] + a[2]*b[2];
 const apply = (rows,v) => rows.map(row => dot(row,v));
 const transpose = rows => rows.map((_,i) => rows.map(row => row[i]));
+const LENSES = ['stereo','gnomonic','equidistant','orthographic'];
 
 export function check(value, name, low, high) {
   if (!Number.isFinite(value) || value < low || value > high)
@@ -67,20 +68,30 @@ export function frame({ms,lat,lon}) {
 }
 
 export function camera({az,alt,fov=110,lens='stereo'}) {
-  if (!['stereo','gnomonic'].includes(lens)) throw new RangeError('Unknown lens');
+  if (!LENSES.includes(lens)) throw new RangeError('Unknown lens');
   const forward = horizontal({az,alt});
   const right = unit((az+90)*rad,0), up = unit(az*rad,(alt+90)*rad);
-  const stereo = lens === 'stereo';
-  const half = check(fov,'fov',1,stereo ? 180 : 170)*rad/2;
-  const scale = stereo ? 1/Math.tan(half/2) : 1/Math.tan(half);
+  const maxFov = lens === 'gnomonic' ? 170 : 180;
+  const half = check(fov,'fov',1,maxFov)*rad/2;
+  const scale = lens === 'stereo' ? 1/Math.tan(half/2)
+    : lens === 'gnomonic' ? 1/Math.tan(half)
+    : lens === 'equidistant' ? 1/half
+    : 1/sin(half);
   const rim = cos(half);
   return {
     project(direction) {
       const ray = horizontal(direction);
       const z = dot(ray,forward);
       if (z < rim - 1e-14) return null;
-      const k = scale / (stereo ? 1+z : z);
-      return {x:k*dot(ray,right),y:-k*dot(ray,up)};
+      const u = dot(ray,right), v = dot(ray,up);
+      let k;
+      if (lens === 'stereo') k = scale / (1+z);
+      else if (lens === 'gnomonic') k = scale / z;
+      else if (lens === 'equidistant') {
+        const s = hypot(u,v);
+        k = s < 1e-15 ? scale : (atan2(s,z)*scale)/s;
+      } else k = scale;
+      return {x:k*u,y:-k*v};
     },
     unproject({x,y}) {
       check(x,'x',-Infinity,Infinity);
@@ -88,10 +99,27 @@ export function camera({az,alt,fov=110,lens='stereo'}) {
       const r = hypot(x,y);
       if (r > 1+1e-11) return null;
       if (r === 0) return {az:wrap(az),alt};
-      const theta = Math.atan(r/scale)*(stereo ? 2 : 1);
+      const theta = lens === 'stereo' ? 2*Math.atan(r/scale)
+        : lens === 'gnomonic' ? Math.atan(r/scale)
+        : lens === 'equidistant' ? r/scale
+        : Math.asin(Math.min(1,r/scale));
       const v = forward.map((f,i) => f*cos(theta)+(right[i]*x-up[i]*y)*(sin(theta)/r));
       const [a,h] = angles(v);
       return {az:a,alt:h};
     }
   };
+}
+
+// Meeus Ch. 16 / Saemundsson optical atmospheric refraction from geometric altitude.
+export function refract(alt, options={}) {
+  check(alt,'alt',-90,90);
+  if (options === null || typeof options !== 'object')
+    throw new TypeError('Expected refraction options object');
+  const {pressure=1010, temperature=10} = options;
+  check(pressure,'pressure',100,1200);
+  check(temperature,'temperature',-100,100);
+  if (alt < -1 || alt >= 90) return alt;
+  const factor = (pressure/1010)*(283/(273+temperature));
+  const lift = Math.max(0,(1.02/Math.tan((alt+10.3/(alt+5.11))*rad)+0.0019279)*factor/60);
+  return Math.min(90,alt+lift);
 }

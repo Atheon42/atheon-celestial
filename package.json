@@ -1,8 +1,7 @@
 {
   "name": "atheon-celestial",
-  "version": "0.1.0",
-  "description": "Offline J2000 sky projection and exposure paths for JavaScript",
-  "private": true,
+  "version": "0.2.0",
+  "description": "Offline J2000 sky projection, refraction, and star-trail exposure toolkit for JavaScript",
   "license": "Apache-2.0",
   "homepage": "https://github.com/Atheon42/atheon-celestial",
   "repository": {
@@ -12,8 +11,29 @@
   "bugs": {
     "url": "https://github.com/Atheon42/atheon-celestial/issues"
   },
+  "keywords": [
+    "astronomy",
+    "celestial",
+    "j2000",
+    "projection",
+    "stereographic",
+    "gnomonic",
+    "equidistant",
+    "orthographic",
+    "star-trails",
+    "refraction",
+    "svg",
+    "esm"
+  ],
   "type": "module",
-  "exports": "./src/index.js",
+  "sideEffects": false,
+  "types": "./src/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./src/index.d.ts",
+      "default": "./src/index.js"
+    }
+  },
   "files": ["src", "docs", "THIRD_PARTY_NOTICES.md", "CHANGELOG.md"],
   "engines": {"node": ">=22"},
   "scripts": {

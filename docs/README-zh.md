@@ -4,9 +4,9 @@
 
 [English](../README.md) · [API 文档](API.md) · [精度与适用边界](ACCURACY.md) · [路线图](../ROADMAP.md)
 
-零运行时依赖的 JavaScript ESM 天文计算与星轨可视化工具集，支持在 Node.js（`>=22`）与现代浏览器中完全离线运行，提供 J2000 ⇄ 地平坐标双向转换、圆形视场投影、地平线与镜头边界精确分段星轨、安全过滤 SVG 导出以及流式 PPM 帧生成。
+零运行时依赖的 JavaScript ESM 天文计算与星轨可视化工具集（内置完整 TypeScript `.d.ts` 类型声明），支持在 Node.js（`>=22`）与现代浏览器中完全离线运行，提供 J2000 ⇄ 地平坐标双向转换、4 种圆形视场投影、可选标准大气折射、地平线与镜头边界精确分段星轨、安全过滤 SVG 导出以及流式 PPM 帧生成。
 
-> **正式版 `v0.1.0`**：本项目已采用 [Apache-2.0](../LICENSE) 许可证并开源托管于 https://github.com/Atheon42/atheon-celestial（`package.json` 暂保持 `"private": true`，npm 发包另行安排）。
+> **正式版 `v0.2.0`**：本项目采用 [Apache-2.0](../LICENSE) 许可证并开源托管于 https://github.com/Atheon42/atheon-celestial。
 
 ---
 
@@ -17,14 +17,16 @@
 1. **J2000 ⇄ 地平坐标高精度双向转换**
    - 实现 IAU 1982 GMST（`gmst`）与 IAU 1976 赤道岁差（`frame`），分离整数日与小数日旋转以保留 `1900–2100` 年间的低位数值精度。
    - `toHorizontal` 与 `toEquatorial` 双向可逆，在南北两极（`±90°`）及国际日期变更线（`±180°`）均通过往返测试。
-2. **双向圆形镜头投影**
-   - 内置 `stereo`（球极平面投影，最大 `180°` 视场）与 `gnomonic`（球心切平面投影，最大 `170°` 视场），投影到归一化单位圆（`[-1, 1]`，屏幕 `y` 轴向下）。
+2. **四种双向圆形镜头投影**
+   - 内置 `stereo`（球极平面，最大 `180°` 视场）、`gnomonic`（球心切平面，最大 `170°` 视场）、`equidistant`（等距鱼眼，最大 `180°` 视场）与 `orthographic`（正射半球，最大 `180°` 视场），投影到归一化单位圆（`[-1, 1]`，屏幕 `y` 轴向下）。
    - `project` 与 `unproject` 严格互逆，无需后端即可在浏览器实现指针/键盘交互读数。
-3. **跨地平线与镜头边缘无伪影的星轨分段**
+3. **可选标准大气折射（`refract`）**
+   - `refract(alt, { pressure, temperature })` 实现 Meeus / Saemundsson 标准光学大气折射修正，默认不改变 `exposure` 的直线几何地平线行为。
+4. **跨地平线与镜头边缘无伪影的星轨分段**
    - 长曝光下仅按固定步长采样会导致天体进出地平线或镜头边缘时连出错误长弦。
    - `exposure` 对整份星表只预计算一次时间采样帧，在每次可见性切换处从可见侧做 **1 ms 二分逼近**，确保返回顶点全部落在 `alt >= minAlt` 且位于视场圆内。
-4. **默认离线与防注入安全**
-   - 零第三方运行时依赖、零网络请求、不捆绑任何带版权争议的商业星表或私有品牌资产。
+5. **默认离线、强类型与防注入安全**
+   - 零第三方运行时依赖，内置 `src/index.d.ts` 类型声明，零网络请求、不捆绑商业星表或私有品牌资产。
    - 严格校验数值定义域（越界或非有限数抛出 `RangeError` / `TypeError`）；`renderSvg` 仅输出受控几何数值与固定色板，星表中的任意文本字段绝不进入 SVG。
 
 ---
@@ -44,7 +46,7 @@
 ## 快速开始
 
 ```js
-import { gmst, frame, camera, exposure, renderSvg } from 'atheon-celestial';
+import { gmst, frame, camera, refract, exposure, renderSvg } from 'atheon-celestial';
 
 const end = Date.UTC(2025, 0, 1, 0, 0, 0);
 const start = end - 3 * 3600_000;

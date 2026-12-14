@@ -49,13 +49,31 @@ Creates a circular field-of-view camera centered on horizontal direction `{ az, 
 - **Parameters**:
   - `az` (`number`): Optical axis azimuth in degrees (`[0, 360]`).
   - `alt` (`number`): Optical axis altitude in degrees (`[-90, 90]`).
-  - `fov` (`number`, default `110`): Full circular field-of-view diameter in degrees (`[1, 180]` for `'stereo'`, `[1, 170]` for `'gnomonic'`).
-  - `lens` (`'stereo' | 'gnomonic'`, default `'stereo'`):
+  - `fov` (`number`, default `110`): Full circular field-of-view diameter in degrees (`[1, 170]` for `'gnomonic'`, `[1, 180]` for `'stereo'`, `'equidistant'`, and `'orthographic'`).
+  - `lens` (`'stereo' | 'gnomonic' | 'equidistant' | 'orthographic'`, default `'stereo'`):
     - `'stereo'`: Conformal stereographic projection (`r ∝ tan(θ/2)`), preserving local angles and mapping celestial circles to circles or lines.
     - `'gnomonic'`: Rectilinear tangent-plane projection (`r ∝ tan(θ)`), mapping great circles to straight lines.
+    - `'equidistant'`: Linear angular-radius fisheye projection (`r ∝ θ`), mapping angular separation linearly to disk radius.
+    - `'orthographic'`: Parallel orthographic projection (`r ∝ sin(θ)`), matching a distant celestial sphere view.
 - **Returns**: `Object`
   - `project({ az, alt })`: Projects a horizontal direction to `{ x, y }` inside the unit circle, or returns `null` when outside the angular rim (`dot(ray, forward) < cos(fov / 2) - 1e-14`).
   - `unproject({ x, y })`: Maps normalized screen coordinates back to `{ az, alt }` in degrees, or returns `null` if `hypot(x, y) > 1 + 1e-11`.
+
+---
+
+## `refract(alt, { pressure = 1010, temperature = 10 } = {})`
+
+Applies standard optical atmospheric refraction (Meeus Ch. 16 / Saemundsson) to lift a true geometric altitude `alt` toward its apparent altitude.
+
+- **Parameters**:
+  - `alt` (`number`): True geometric altitude in degrees (`[-90, 90]`).
+  - `options` (`Object`, optional):
+    - `pressure` (`number`, default `1010`): Atmospheric pressure in hPa (`[100, 1200]`).
+    - `temperature` (`number`, default `10`): Ambient air temperature in °C (`[-100, 100]`).
+- **Behavior & Bounds**:
+  - Returns `alt` unchanged when `alt < -1` or `alt >= 90`.
+  - Throws `RangeError` for out-of-range or non-finite numbers, and `TypeError` if `options` is `null` or non-object.
+- **Returns**: `number` — Refracted apparent altitude in degrees, clamped to `90`.
 
 ---
 
