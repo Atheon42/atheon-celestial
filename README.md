@@ -7,7 +7,7 @@
 
 Zero-dependency JavaScript ES module toolkit (with bundled TypeScript definitions) for offline J2000 sky coordinate transforms, bidirectional circular field projections, optional atmospheric refraction, boundary-refined star-trail segmentation, sanitized SVG charts, and streaming PPM frame generation across Node.js (`>=22`) and modern browsers.
 
-> **Release `v0.2.1`**: Licensed under [Apache-2.0](LICENSE) · [GitHub](https://github.com/Atheon42/atheon-celestial) · [npm](https://www.npmjs.com/package/atheon-celestial).
+> **Release `v0.2.1`**: Licensed under [Apache-2.0](LICENSE) · [GitHub](https://github.com/Atheon42/atheon-celestial) · [npm](https://www.npmjs.com/package/atheon-celestial) · [Live Star Map](https://stars.atheonyx.com/) · [Star Guide](https://atheonyx.com/sky).
 
 ---
 
